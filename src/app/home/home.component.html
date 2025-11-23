@@ -1,0 +1,23 @@
+<div class="card">
+  <h1>Attendance — Check-in</h1>
+
+  <input [(ngModel)]="siteName" placeholder="Site name (required)" />
+  <input [(ngModel)]="employeeName" placeholder="Employee name (required)" />
+
+  <video #video autoplay playsinline muted></video>
+  <canvas #canvas style="display:none"></canvas>
+  <img *ngIf="preview" [src]="preview" class="preview">
+
+  <div class="row">
+    <button *ngIf="!preview" (click)="takeSelfie()" class="btn-primary">Take Selfie</button>
+    <button *ngIf="preview" (click)="retake()" class="btn-danger">Retake</button>
+  </div>
+
+  <input [(ngModel)]="remark" placeholder="Remark (optional)" />
+
+  <button (click)="getGPS()" class="gps-btn">Get GPS Fix</button>
+  <div *ngIf="gps" class="gps-info">{{ gps }}</div>
+
+  <button (click)="submit()" class="btn-success">Submit Attendance</button>
+  <div class="status">{{ status }}</div>
+</div>
